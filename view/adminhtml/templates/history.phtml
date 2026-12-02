@@ -1,0 +1,82 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\AdminLoginAlert\ViewModel\History $viewModel */
+$viewModel = $block->getData('view_model');
+$filter = $viewModel->getResultFilter();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+?>
+<?php if (!$viewModel->isModuleEnabled()): ?>
+    <div class="message message-warning">
+        <div><?= $escaper->escapeHtml(__('Admin Login Alert is disabled. New logins are not recorded. Enable it in Stores > Configuration > M-Connect Media > Admin Login Alert.')) ?></div>
+    </div>
+<?php endif; ?>
+<div class="admin__data-grid-header">
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Show:')) ?></strong>
+        <?php foreach (['' => __('All'), '1' => __('Successful'), '0' => __('Failed')] as $value => $label): ?>
+            <?php $value = (string)$value; ?>
+            <?php if ($filter === $value): ?>
+                <strong><?= $escaper->escapeHtml($label) ?></strong>
+            <?php else: ?>
+                <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1, $value)) ?>"><?= $escaper->escapeHtml($label) ?></a>
+            <?php endif; ?>
+            &nbsp;
+        <?php endforeach; ?>
+        &nbsp;|&nbsp; <?= $escaper->escapeHtml(__('%1 records', $total)) ?>
+    </p>
+</div>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Time')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Username')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('User ID')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Result')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('IP Address')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Browser')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$total): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="6"><?= $escaper->escapeHtml(__('No logins recorded yet.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($rows as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('created_at'))) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('username')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('user_id')) ?></td>
+                    <td>
+                        <?php if ((int)$row->getData('result') === 1): ?>
+                            <span class="grid-severity-notice"><span><?= $escaper->escapeHtml(__('Success')) ?></span></span>
+                        <?php else: ?>
+                            <span class="grid-severity-critical"><span><?= $escaper->escapeHtml(__('Failed')) ?></span></span>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('user_agent')) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1)) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page - 1)) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page + 1)) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($lastPage)) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

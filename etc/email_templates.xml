@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="mconnect_admin_login_alert_new_login" label="Admin Login Alert: New Login" file="new_login.html" type="html" module="Mconnect_AdminLoginAlert" area="adminhtml"/>
+    <template id="mconnect_admin_login_alert_failed_logins" label="Admin Login Alert: Failed Logins" file="failed_logins.html" type="html" module="Mconnect_AdminLoginAlert" area="adminhtml"/>
+</config>

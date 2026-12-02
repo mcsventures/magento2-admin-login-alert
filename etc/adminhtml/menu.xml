@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_AdminLoginAlert::history" title="Admin Login History" translate="title" module="Mconnect_AdminLoginAlert" sortOrder="65" parent="Magento_Backend::system" action="mconnect_loginalert/history/index" resource="Mconnect_AdminLoginAlert::history"/>
+    </menu>
+</config>

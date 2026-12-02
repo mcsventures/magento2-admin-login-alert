@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_admin_login_alert>
+            <general>
+                <enabled>1</enabled>
+                <recipients/>
+                <sender>general</sender>
+            </general>
+            <new_device>
+                <enabled>1</enabled>
+                <days>90</days>
+            </new_device>
+            <failed>
+                <enabled>1</enabled>
+                <threshold>5</threshold>
+                <window_minutes>15</window_minutes>
+            </failed>
+            <log>
+                <retention_days>90</retention_days>
+            </log>
+        </mconnect_admin_login_alert>
+    </default>
+</config>

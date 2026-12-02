@@ -1,0 +1,23 @@
+{
+    "mconnect_admin_login_log": {
+        "column": {
+            "entity_id": true,
+            "username": true,
+            "user_id": true,
+            "ip": true,
+            "user_agent_hash": true,
+            "user_agent": true,
+            "result": true,
+            "created_at": true
+        },
+        "index": {
+            "MCONNECT_ADMIN_LOGIN_LOG_USERNAME_CREATED_AT": true,
+            "MCONNECT_ADMIN_LOGIN_LOG_IP_CREATED_AT": true,
+            "MCONNECT_ADMIN_LOGIN_LOG_USER_ID_CREATED_AT": true,
+            "MCONNECT_ADMIN_LOGIN_LOG_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

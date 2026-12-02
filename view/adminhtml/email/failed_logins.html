@@ -1,0 +1,25 @@
+<!--@subject {{trans "Failed admin logins: %username" username=$username}} @-->
+<!--@vars {
+"var username":"Admin Username Tried",
+"var ip":"IP Address",
+"var browser":"Browser",
+"var time":"Time of Last Attempt",
+"var username_failures":"Failures for This Username",
+"var ip_failures":"Failures from This IP",
+"var window_minutes":"Window in Minutes"
+} @-->
+
+<p>{{trans "Your Magento admin has received repeated failed sign-in attempts."}}</p>
+
+<table cellpadding="4" cellspacing="0" border="0">
+    <tr><td><strong>{{trans "Username tried"}}</strong></td><td>{{var username|escape}}</td></tr>
+    <tr><td><strong>{{trans "IP address"}}</strong></td><td>{{var ip|escape}}</td></tr>
+    <tr><td><strong>{{trans "Browser"}}</strong></td><td>{{var browser|escape}}</td></tr>
+    <tr><td><strong>{{trans "Time of last attempt"}}</strong></td><td>{{var time|escape}}</td></tr>
+    <tr><td><strong>{{trans "Failures for this username"}}</strong></td><td>{{var username_failures|escape}} {{trans "in the last %minutes minutes" minutes=$window_minutes}}</td></tr>
+    <tr><td><strong>{{trans "Failures from this IP"}}</strong></td><td>{{var ip_failures|escape}} {{trans "in the last %minutes minutes" minutes=$window_minutes}}</td></tr>
+</table>
+
+<p>{{trans "You get at most one of these emails per username or IP address per hour."}}</p>
+
+<p>{{trans "If this was not you, change the password and check System > Admin Login History."}}</p>

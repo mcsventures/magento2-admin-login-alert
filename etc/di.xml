@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\AdminLoginAlert\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/admin_login_alert.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\AdminLoginAlert\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">admin_login_alert</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\AdminLoginAlert\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\AdminLoginAlert\Model\AlertSender">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\AdminLoginAlert\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\AdminLoginAlert\Observer\LoginSuccess">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\AdminLoginAlert\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\AdminLoginAlert\Observer\LoginFailed">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\AdminLoginAlert\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\AdminLoginAlert\Cron\CleanLog">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\AdminLoginAlert\Logger</argument>
+        </arguments>
+    </type>
+</config>

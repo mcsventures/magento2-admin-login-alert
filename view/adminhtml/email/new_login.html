@@ -1,0 +1,18 @@
+<!--@subject {{trans "New admin login: %username" username=$username}} @-->
+<!--@vars {
+"var username":"Admin Username",
+"var ip":"IP Address",
+"var browser":"Browser",
+"var time":"Time"
+} @-->
+
+<p>{{trans "An admin account signed in to your Magento store from an IP address and browser it has not used recently."}}</p>
+
+<table cellpadding="4" cellspacing="0" border="0">
+    <tr><td><strong>{{trans "Username"}}</strong></td><td>{{var username|escape}}</td></tr>
+    <tr><td><strong>{{trans "IP address"}}</strong></td><td>{{var ip|escape}}</td></tr>
+    <tr><td><strong>{{trans "Browser"}}</strong></td><td>{{var browser|escape}}</td></tr>
+    <tr><td><strong>{{trans "Time"}}</strong></td><td>{{var time|escape}}</td></tr>
+</table>
+
+<p>{{trans "If this was not you, change the password and check System > Admin Login History."}}</p>
