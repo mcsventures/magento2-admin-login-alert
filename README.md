@@ -118,6 +118,8 @@ This module is free under the MIT license and comes without warranty. Report pro
 
 M-Connect Media builds and maintains Magento 2 stores and extensions. If you want someone to check how your admin is protected, or to look after the store month to month, see our [Magento security audit](https://www.mconnectmedia.com/magento-security-audit), [Magento support plans](https://www.mconnectmedia.com/magento-support-services) or [contact us](https://www.mconnectmedia.com/contact).
 
+Want the alerts in Slack or another tool instead of email? Our [Magento module development](https://www.mconnectmedia.com/magento-module-development) team can add that.
+
 ## More free extensions from M-Connect Media
 
 - Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)
