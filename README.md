@@ -65,6 +65,34 @@ The email templates are "Admin Login Alert: New Login" and "Admin Login Alert: F
 
 Magento cron must run for the history cleanup. Magento must be able to send email for the alerts.
 
+<!-- mcm-screenshots:start -->
+## Video guide
+
+[![Admin Login Alert for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
+## Screenshots
+
+![Admin Login Alert for Magento 2: Admin login history](docs/login-history.png)
+*Admin login history* Every admin sign-in attempt is listed with the username, result, IP address and browser, newest first, so you can check who got into the admin and from where.
+
+![Admin Login Alert for Magento 2: Failed sign-ins in one view](docs/failed-logins.png)
+*Failed sign-ins in one view* The Failed filter shows only refused sign-ins. Here a script tried the username administrator six times in a row, which is the pattern of a password-guessing bot.
+
+![Admin Login Alert for Magento 2: Email for a sign-in from a new browser](docs/new-login-email.png)
+*Email for a sign-in from a new browser* When an admin signs in from an IP address and browser they have not used in the last 90 days (you can change the number), you get this email with the username, IP, browser and time.
+
+![Admin Login Alert for Magento 2: Email for repeated failed sign-ins](docs/failed-logins-email.png)
+*Email for repeated failed sign-ins* Five failed sign-ins for one username or one IP address within 15 minutes trigger this email. You get at most one per username or IP each hour, so a long attack does not flood your inbox.
+
+![Admin Login Alert for Magento 2: Settings](docs/settings.png)
+*Settings* Choose who gets the alerts, how long a known device is remembered, the failed sign-in threshold and time window, and how many days of history to keep.
+
+![Admin Login Alert for Magento 2, step by step](docs/flow.gif)
+
+<!-- mcm-screenshots:end -->
+
 ## Install with Composer
 
 ```bash
