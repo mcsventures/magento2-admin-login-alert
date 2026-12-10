@@ -162,6 +162,8 @@ Want the alerts in Slack or another tool instead of email? Our [Magento module d
 
 - Layered Navigation Noindex: [GitHub](https://github.com/mcsventures/magento2-layered-nav-noindex) | [Product page](https://www.mconnectmedia.com/magento-2-layered-nav-noindex.html)
 
+- CMS Script Watch: [GitHub](https://github.com/mcsventures/magento2-cms-script-watch) | [Product page](https://www.mconnectmedia.com/magento-2-cms-script-watch.html)
+
 All our Magento 2 extensions: https://www.mconnectmedia.com/magento-2-extensions.html
 
 ## License
