@@ -15,12 +15,12 @@ Magento also keeps no list of past admin logins in Open Source. When you suspect
 
 - Records every admin sign-in attempt in the table `mconnect_admin_login_log`: username, admin user ID (successful logins only), IP address, browser string, result and time.
 - **New login email.** When an admin signs in successfully, the module looks for a successful login by the same admin from the same IP address with the same browser string in the last 90 days. If there is none, it sends a "New admin login" email.
-- **Failed logins email.** After each failed sign-in, it counts the failures for that username and the failures from that IP address in the last 15 minutes. When either count reaches 5, it sends a "Failed admin logins" email. It sends at most one such email per username and per IP address each hour.
+- **Failed logins email.** After each failed sign-in, it counts the failures for that username and the failures from that IP address in the last 15 minutes. When either count reaches 5, it sends a "Failed admin logins" email. After an email, the same username from the same IP address sends no more for an hour. A new username from that address, or a new address for that username, can send another one when it reaches the limit itself.
 - Shows the history under **System > Admin Login History**, newest first, 50 rows per page, with a filter for successful or failed logins.
 - A daily cron job deletes history older than 90 days, 1,000 rows at a time.
 - Each email shows the username, IP address, browser string and time in your store time zone, and ends with "If this was not you, change the password and check System > Admin Login History."
 
-**First login after install.** Right after install the table is empty, so every admin would look new and you would get one "new login" email per admin. To avoid that, when an admin has no successful login on record yet (by user ID or username), the module records the login and sends no email. Failed attempts before that do not count. From the second login on, the normal rule applies.
+**First login after install.** Right after install the table is empty, so every admin would look new and you would get one "new login" email per admin. To avoid that, when an admin has no successful login on record yet (by user ID or username), the module records the login and sends no email. Failed attempts before that do not count. From the second login on, the normal rule applies. The same thing happens when an admin hasn't signed in for longer than "Keep History For" (90 days by default): their old logins are deleted, so the next one is recorded without an email. Raise that number if you have accounts that are rarely used.
 
 All errors are caught and written to `var/log/admin_login_alert.log`. A broken mail server or a database problem never stops an admin from signing in.
 
@@ -50,7 +50,7 @@ Stores > Configuration > M-Connect Media > Admin Login Alert. All settings are g
 | Time Window (Minutes) | `mconnect_admin_login_alert/failed/window_minutes` | `15` |
 | Keep History For (Days) | `mconnect_admin_login_alert/log/retention_days` | `90` |
 
-With Enabled set to No, nothing is recorded, no email is sent and the cleanup cron does nothing. Keep the history at least as long as the "Remember Known Logins" days, or known logins are deleted early and you get extra emails.
+With Enabled set to No, nothing is recorded, no email is sent and the cleanup cron does nothing. Keep the history at least as long as the "Remember Known Logins" days, or known logins are deleted early and you get extra emails, or none for an admin whose history is all gone.
 
 The email templates are "Admin Login Alert: New Login" and "Admin Login Alert: Failed Logins". You can load them in Marketing > Email Templates to read them.
 
@@ -119,7 +119,7 @@ mysql -e "SHOW CREATE TABLE mconnect_admin_login_log\G" your_database
 
 2. Sign out of the admin and sign in again. The first login of each admin is recorded without an email. Then sign in from a different browser or another network. You get a "New admin login" email.
 
-3. On the admin sign-in page, enter a wrong password 5 times for any username. You get one "Failed admin logins" email. More failures within the hour send no more email for that username or IP address.
+3. On the admin sign-in page, enter a wrong password 5 times for any username. You get one "Failed admin logins" email. More failures for that username from the same address send no more email within the hour.
 
 4. Open **System > Admin Login History** and look for your attempts, or query the table:
 
